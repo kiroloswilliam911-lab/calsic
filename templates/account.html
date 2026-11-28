@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}CALSIC | Account{% endblock %}
+{% block page %}light account{% endblock %}
+{% block content %}
+  <main class="account-page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="account-messages" role="status" aria-live="polite">
+        {% for category, message in messages %}
+        <p class="account-message {{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if user %}
+    <section class="account-profile">
+      <p class="account-eyebrow">YOUR CALSIC ACCOUNT</p>
+      <h1>Welcome, {{ user.name }}</h1>
+      <p>{{ user.email }}</p>
+      {% if user.role == 'owner' %}
+      <p><a class="account-submit" href="{{ url_for('admin.dashboard') }}">OPEN WEBSITE ADMIN</a></p>
+      {% endif %}
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="account-submit" type="submit">SIGN OUT</button>
+      </form>
+    </section>
+    {% else %}
+    <p class="account-eyebrow">WELCOME TO CALSIC</p>
+    <h1 class="account-title">Your account</h1>
+    <div class="account-grid">
+      <section class="account-card">
+        <h2>Log in</h2>
+        <p>Welcome back. Enter your details below.</p>
+        <form class="account-form" method="post" action="{{ url_for('account') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="login">
+          <label>Email address
+            <input type="email" name="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>Password
+            <input type="password" name="password" autocomplete="current-password" required>
+          </label>
+          <button class="account-submit" type="submit">LOG IN</button>
+        </form>
+      </section>
+
+      <section class="account-card">
+        <h2>Create an account</h2>
+        <p>Join us for a more personal shopping experience.</p>
+        <form class="account-form" method="post" action="{{ url_for('account') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="action" value="signup">
+          <label>Full name
+            <input type="text" name="name" autocomplete="name" maxlength="100" required>
+          </label>
+          <label>Email address
+            <input type="email" name="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>Password <span>(8 characters minimum)</span>
+            <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          </label>
+          <button class="account-submit" type="submit">CREATE ACCOUNT</button>
+        </form>
+      </section>
+    </div>
+    {% endif %}
+  </main>
+{% endblock %}

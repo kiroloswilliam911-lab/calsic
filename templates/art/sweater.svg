@@ -1,0 +1,10 @@
+<svg class="art" viewBox="0 0 300 420" role="img" aria-label="Crew neck sweater" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="150" cy="392" rx="92" ry="9" fill="#000" opacity=".18"/>
+
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M116 82 Q150 104 184 82 L232 102 Q248 112 254 146 L276 326 L242 332 L216 184 L214 336 Q150 346 86 336 L84 184 L58 332 L24 326 L46 146 Q52 112 68 102 Z"/>
+<path d="M116 82 Q150 126 184 82 Q150 68 116 82Z" fill="#000" opacity=".5"/>
+<path d="M116 82 Q150 126 184 82" stroke="#fff" stroke-opacity=".18" stroke-width="9" fill="none"/>
+<path d="M86 314 Q150 324 214 314 V336 Q150 346 86 336Z" fill="#000" opacity=".28"/>
+<path stroke="#000" stroke-opacity=".38" stroke-width="2" fill="none" d="M25 308 L61 314 M275 308 L239 314 M84 184 Q82 140 104 90 M216 184 Q218 140 196 90"/>
+<rect x="139" y="108" width="22" height="9" fill="#d8d2c6" opacity=".75"/>
+</svg>

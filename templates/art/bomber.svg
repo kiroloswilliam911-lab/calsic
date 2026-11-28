@@ -1,0 +1,10 @@
+<svg class="art" viewBox="0 0 300 420" role="img" aria-label="Bomber jacket" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="150" cy="392" rx="92" ry="9" fill="#000" opacity=".18"/>
+
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M118 72 Q150 88 182 72 L226 90 Q246 102 252 140 L272 314 L238 322 L216 188 L214 318 L86 318 L84 188 L62 322 L28 314 L48 140 Q54 102 74 90 Z"/>
+<path d="M118 72 Q150 106 182 72 L176 62 Q150 76 124 62 Z" fill="#000" opacity=".45"/>
+<path d="M86 296 H214 V318 H86 Z M29 296 L63 303 L62 322 L28 314 Z M271 296 L237 303 L238 322 L272 314 Z" fill="#000" opacity=".35"/>
+<path d="M150 90 V318" stroke="#bbb" stroke-width="2.5" stroke-dasharray="3 2"/>
+<path stroke="#000" stroke-opacity=".38" stroke-width="2" fill="none" d="M102 226 L114 272 M198 226 L186 272 M84 188 L88 118 M216 188 L212 118"/>
+<path stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none" d="M70 108 Q54 170 46 292 M232 112 Q242 140 246 176"/>
+</svg>

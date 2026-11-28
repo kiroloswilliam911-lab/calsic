@@ -1,0 +1,11 @@
+<svg class="art" viewBox="0 0 300 420" role="img" aria-label="Trench coat" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="150" cy="392" rx="92" ry="9" fill="#000" opacity=".18"/>
+
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M122 40 Q150 54 178 40 L220 58 Q240 70 244 104 L264 280 L232 286 L212 150 L206 214 L234 382 L66 382 L94 214 L88 150 L68 286 L36 280 L56 104 Q60 70 80 58 Z"/>
+<path d="M122 40 L150 150 L178 40 Q150 54 122 40Z" fill="#000" opacity=".45"/>
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M122 40 L90 70 L108 90 L96 104 L148 170 L136 90Z M178 40 L210 70 L192 90 L204 104 L152 170 L164 90Z"/>
+<path d="M92 204 H208 L207 222 H93Z" fill="#000" opacity=".25"/><rect x="138" y="201" width="24" height="24" rx="3" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="4"/>
+<path d="M152 222 L168 282 L150 286 L142 224Z" fill="#000" opacity=".2"/>
+<path stroke="#000" stroke-opacity=".38" stroke-width="2" fill="none" d="M150 226 V382 M104 252 L120 292 M196 252 L180 292 M40 254 L72 260 M260 254 L228 260 M78 62 L112 54 M222 62 L188 54"/>
+<circle cx="118" cy="134" r="5" fill="#000" opacity=".5"/><circle cx="117" cy="133" r="2.0" fill="#fff" opacity=".18"/><circle cx="182" cy="134" r="5" fill="#000" opacity=".5"/><circle cx="181" cy="133" r="2.0" fill="#fff" opacity=".18"/><circle cx="120" cy="172" r="5" fill="#000" opacity=".5"/><circle cx="119" cy="171" r="2.0" fill="#fff" opacity=".18"/><circle cx="180" cy="172" r="5" fill="#000" opacity=".5"/><circle cx="179" cy="171" r="2.0" fill="#fff" opacity=".18"/><circle cx="122" cy="250" r="5" fill="#000" opacity=".5"/><circle cx="121" cy="249" r="2.0" fill="#fff" opacity=".18"/><circle cx="178" cy="250" r="5" fill="#000" opacity=".5"/><circle cx="177" cy="249" r="2.0" fill="#fff" opacity=".18"/><circle cx="122" cy="296" r="5" fill="#000" opacity=".5"/><circle cx="121" cy="295" r="2.0" fill="#fff" opacity=".18"/><circle cx="178" cy="296" r="5" fill="#000" opacity=".5"/><circle cx="177" cy="295" r="2.0" fill="#fff" opacity=".18"/>
+</svg>

@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>الطلبات</h1>
+<div class="tabs">
+  <a href="{{ url_for('admin.orders') }}" {% if not current %}class="on"{% endif %}>الكل</a>
+  {% for key, label in STATUSES.items() %}<a href="{{ url_for('admin.orders', status=key) }}" {% if current == key %}class="on"{% endif %}>{{ label }}</a>{% endfor %}
+</div>
+<section class="panel">{% include "admin/_orders.html" %}</section>
+{% endblock %}

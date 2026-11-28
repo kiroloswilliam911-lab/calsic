@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>{{ "منتج جديد" if is_new else "تعديل المنتج" }}</h1>
+<form class="panel form" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>اسم المنتج<input name="name" value="{{ p.name or '' }}" maxlength="100" required dir="auto"></label>
+  <label>السعر بالدولار<input type="number" name="price" value="{{ p.price or '' }}" min="1" max="9999999" required></label>
+  <label class="full">صورة المنتج (JPG أو PNG أو WEBP، لحد 5 ميجا)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+  {% if p.image %}<div class="full current"><div class="thumb">{% include "_art.html" %}</div><label class="check"><input type="checkbox" name="remove_image"> امسح الصورة الحالية</label></div>{% endif %}
+  <label class="full">رسمة تظهر لو مفيش صورة<select name="art">{% for key, label in ARTS.items() %}<option value="{{ key }}" {% if key == p.art %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <fieldset class="full">
+    <legend>الألوان (لحد 4، سيب الاسم فاضي لو مش محتاج الخانة)</legend>
+    {% for i in range([4, p.colors|length]|max) %}
+    {% set c = p.colors[i] if i < p.colors|length else ['', '#888888'] %}
+    <div class="color"><input name="color_name" value="{{ c[0] }}" placeholder="اسم اللون، مثلاً Black" maxlength="30" dir="auto"><input type="color" name="color_hex" value="{{ c[1] }}" aria-label="اللون"></div>
+    {% endfor %}
+  </fieldset>
+  <label>المقاسات (افصل بينهم بفاصلة)<input name="sizes" value="{{ p.sizes|join(', ') }}" placeholder="S, M, L, XL" dir="ltr"></label>
+  <label>المقاسات الخلصانة<input name="sold_out" value="{{ p.sold_out|join(', ') }}" placeholder="S" dir="ltr"></label>
+  <label class="full">الطول (اختياري، للبالطوهات)<input name="length" value="{{ p.length or '' }}" maxlength="30" placeholder="Long" dir="auto"></label>
+  <label class="check full"><input type="checkbox" name="visible" {% if p.visible %}checked{% endif %}> ظاهر في الموقع</label>
+  <label class="check full"><input type="checkbox" name="featured" {% if p.featured %}checked{% endif %}> يظهر في صفحة المجموعة الرئيسية</label>
+  <div class="full actions"><button>حفظ المنتج</button><a class="btn ghost" href="{{ url_for('admin.products') }}">رجوع</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,8 @@
+<svg class="art" viewBox="0 0 300 420" role="img" aria-label="Straight leg trousers" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="150" cy="392" rx="92" ry="9" fill="#000" opacity=".18"/>
+
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M92 48 H208 L224 382 H168 L150 158 L132 382 H76Z"/>
+<path d="M92 48 H208 L209 68 H91Z" fill="#000" opacity=".18"/>
+<path stroke="#000" stroke-opacity=".38" stroke-width="2" fill="none" d="M91 68 H209 M150 68 V158 Q150 126 164 118 V68 M94 70 Q102 108 128 108 M206 70 Q198 108 172 108 M104 130 L102 376 M196 130 L198 376"/>
+<circle cx="150" cy="58" r="4" fill="#000" opacity=".5"/><circle cx="149" cy="57" r="1.6" fill="#fff" opacity=".18"/>
+</svg>

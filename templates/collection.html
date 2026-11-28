@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}CALSIC | Collection{% endblock %}
+{% block page %}dark collection{% endblock %}
+{% block content %}
+  <main class="shop">
+    <h1>{{ "ALL PIECES" if show_all else "AUTUMN/WINTER '26 COLLECTION" }}</h1>
+    <p class="lead">Curated luxury pieces for the modern wardrobe.</p>
+    {% if not products %}<p class="lead">New pieces are coming soon.</p>{% endif %}
+    <div class="grid">
+      {% for p in products %}
+      <article class="card">
+        <a class="photo" href="{{ url_for('product', slug=p.slug) }}" style="--c: {{ p.colors[0][1] }}">{% include "_art.html" %}</a>
+        <h2><a href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a></h2>
+        <p class="price">${{ "{:,}".format(p.price) }}</p>
+        {% if p.sizes|length == 1 %}
+        <button class="add" data-add="{{ p.slug }}" data-color="{{ p.colors[0][0] }}" data-size="{{ p.sizes[0] }}">ADD TO CART</button>
+        {% else %}
+        <a class="add" href="{{ url_for('product', slug=p.slug) }}">SELECT SIZE</a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    <div class="more">
+      <span>BROWSE MORE</span>
+      {% if show_all %}<a href="{{ url_for('collection') }}">BACK TO NEW ARRIVALS</a>
+      {% else %}<a href="{{ url_for('collection_all') }}">VIEW ALL NEW ARRIVALS</a>{% endif %}
+    </div>
+  </main>
+{% endblock %}

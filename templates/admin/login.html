@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<form class="panel login" method="post">
+  <h1>لوحة تحكم CALSIC</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>كلمة السر<input type="password" name="password" required autofocus autocomplete="current-password"></label>
+  <button>دخول</button>
+</form>
+{% endblock %}

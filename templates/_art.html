@@ -1,0 +1,1 @@
+{% if p.image %}<img class="art" src="{{ url_for('static', filename='uploads/' ~ p.image) }}" alt="{{ p.name }}">{% else %}{% include "art/" ~ p.art ~ ".svg" %}{% endif %}

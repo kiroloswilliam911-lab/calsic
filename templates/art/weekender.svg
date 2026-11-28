@@ -1,0 +1,11 @@
+<svg class="art" viewBox="0 0 300 420" role="img" aria-label="Leather weekender bag" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="150" cy="392" rx="92" ry="9" fill="#000" opacity=".18"/>
+
+<path d="M104 206 C104 104 196 104 196 206" stroke="#000" stroke-opacity=".6" stroke-width="13" fill="none"/>
+<path style="stroke:var(--c)" d="M104 206 C104 104 196 104 196 206" stroke-width="8" fill="none"/>
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M62 206 Q150 176 238 206 Q284 240 272 346 Q268 372 240 374 H60 Q32 372 28 346 Q16 240 62 206Z"/>
+<path stroke="#000" stroke-opacity=".38" stroke-width="2" fill="none" d="M62 206 Q96 290 72 374 M238 206 Q204 290 228 374 M66 218 Q150 192 234 218"/>
+<path stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none" d="M70 236 Q150 214 230 236 M44 354 H256"/>
+<g fill="none" stroke="#c9c9c9" stroke-width="3"><circle cx="104" cy="208" r="8"/><circle cx="196" cy="208" r="8"/></g>
+<rect x="143" y="199" width="14" height="22" rx="3" fill="#bdbdbd"/>
+</svg>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}CALSIC | {{ p.name }}{% endblock %}
+{% block page %}light product{% endblock %}
+{% block content %}
+  <main class="pdp">
+    <div class="stage" id="stage" style="--c: {{ p.colors[0][1] }}">{% include "_art.html" %}</div>
+    <section class="info">
+      <h1>{{ p.name }}</h1>
+      <p class="price">${{ "{:,.2f}".format(p.price) }}</p>
+
+      <div class="row">
+        <p><b>COLOUR:</b> <span id="colorName">{{ p.colors[0][0] }}</span></p>
+        <div class="swatches">
+          {% for name, hex in p.colors %}
+          <button type="button" data-name="{{ name }}" data-hex="{{ hex }}" style="--c: {{ hex }}" aria-label="{{ name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"></button>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% if p.length %}
+      <div class="row inline"><b>LENGTH:</b> <span class="box">{{ p.length }}</span></div>
+      {% endif %}
+
+      <div class="row">
+        <p><b>SIZE:</b></p>
+        <div class="sizes">
+          {% for s in p.sizes %}
+          <button type="button" data-size="{{ s }}" aria-pressed="{{ 'true' if p.sizes|length == 1 else 'false' }}" {% if s in p.get('sold_out', []) %}disabled{% endif %}>{{ s }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <p class="ship">Free shipping on regular delivery.</p>
+      <div class="actions">
+        <button type="button" class="solid" id="addProduct" data-slug="{{ p.slug }}">ADD</button>
+        <a class="outline" href="#contact">FIND IN STORE</a>
+        <a class="outline wide" href="#contact">BOOK AN APPOINTMENT</a>
+      </div>
+      <p id="msg" role="status"></p>
+    </section>
+  </main>
+{% endblock %}

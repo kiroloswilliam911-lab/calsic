@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CALSIC{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=Urbanist:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block page %}{% endblock %}">
+{% block header %}
+  <header class="navbar">
+    <a class="logo" href="{{ url_for('home') }}">CALSIC</a>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="{{ url_for('collection') }}">Collection</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="icons">
+      <a href="{{ url_for('collection_all') }}" aria-label="Search the collection"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></a>
+      <a href="{{ url_for('account') }}" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/></svg></a>
+      <a href="{{ url_for('checkout') }}" aria-label="Cart" class="bag"><svg viewBox="0 0 24 24"><path d="M5 8h14v13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count">0</span></a>
+    </div>
+  </header>
+{% endblock %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <div id="about"><h5>About</h5><p>Finely tailored suits and accessories.</p></div>
+    <div id="contact"><h5>Get in touch</h5><p><a href="mailto:hello@example.com">hello@example.com</a></p></div>
+    <p id="currentTime"></p>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

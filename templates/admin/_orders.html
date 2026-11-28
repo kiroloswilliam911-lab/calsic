@@ -1,0 +1,14 @@
+{% if orders %}
+<div class="scroll"><table>
+  <tr><th>رقم</th><th>التاريخ</th><th>العميل</th><th>التليفون</th><th>الإجمالي</th><th>الحالة</th><th></th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>#{{ o.id }}</td><td dir="ltr">{{ o.created_at[:16] }}</td>
+    <td>{{ o.first_name }} {{ o.last_name }}</td><td dir="ltr">{{ o.phone }}</td>
+    <td dir="ltr">${{ "{:,}".format(o.total) }}</td>
+    <td><span class="badge {{ o.status }}">{{ STATUSES[o.status] }}</span></td>
+    <td><a class="btn ghost" href="{{ url_for('admin.order', order_id=o.id) }}">التفاصيل</a></td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="empty">مفيش طلبات هنا لسه.</p>{% endif %}

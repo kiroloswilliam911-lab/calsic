@@ -1,0 +1,29 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="head"><h1>المنتجات</h1><a class="btn" href="{{ url_for('admin.edit_product') }}">+ منتج جديد</a></div>
+<section class="panel">
+{% if products %}
+<div class="scroll"><table>
+  <tr><th></th><th>المنتج</th><th>السعر ($)</th><th>الظهور</th><th></th></tr>
+  {% for p in products %}
+  <tr>
+    <td><div class="thumb" style="--c: {{ p.colors[0][1] }}">{% include "_art.html" %}</div></td>
+    <td><bdi>{{ p.name }}</bdi></td>
+    <td><form class="price" method="post" action="{{ url_for('admin.update_price', product_id=p.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="number" name="price" value="{{ p.price }}" min="1" max="9999999" required aria-label="سعر {{ p.name }}">
+      <button class="ghost">حفظ</button>
+    </form></td>
+    <td>{% if not p.visible %}مخفي{% elif p.featured %}صفحة المجموعة{% else %}كل المنتجات{% endif %}</td>
+    <td><div class="actions">
+      <a class="btn ghost" href="{{ url_for('admin.edit_product', product_id=p.id) }}">تعديل</a>
+      <form method="post" action="{{ url_for('admin.delete_product', product_id=p.id) }}" onsubmit="return confirm('متأكد إنك عايز تمسح المنتج؟')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">مسح</button>
+      </form>
+    </div></td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="empty">مفيش منتجات. دوس على "منتج جديد".</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}CALSIC | Home{% endblock %}
+{% block page %}home{% endblock %}
+{% block content %}
+  <main class="hero">
+    <h1><span class="line"><span>T</span>IMELESS</span><span class="line"><span>E</span>LEGANCE</span></h1>
+    <p>Discover our collection of finely tailored <br>suits and accessories</p>
+    <a href="{{ url_for('collection') }}" class="shop-btn">SHOP NOW</a>
+  </main>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}CALSIC | Checkout{% endblock %}
+{% block page %}dark checkout{% endblock %}
+{% block header %}
+  <header class="topbar">
+    <nav><a href="{{ url_for('home') }}">HOME</a><a href="{{ url_for('collection') }}">NEW COLLECTION</a><a href="{{ url_for('collection_all') }}">CATALOG</a></nav>
+    <a class="wordmark" href="{{ url_for('home') }}">CALSIC</a>
+    <nav class="end"><a href="{{ url_for('checkout') }}">CART (<span class="count">0</span>)</a></nav>
+  </header>
+{% endblock %}
+{% block content %}
+  <main class="pay">
+    <h1>Checkout</h1>
+    <form id="orderForm">
+      <label>First Name<input name="first_name" maxlength="200" required autocomplete="given-name"></label>
+      <label>Last Name<input name="last_name" maxlength="200" required autocomplete="family-name"></label>
+      <label class="full">Address<input name="address" maxlength="200" required autocomplete="street-address"></label>
+      <label>City<input name="city" maxlength="200" required autocomplete="address-level2"></label>
+      <label>Country<input name="country" maxlength="200" required autocomplete="country-name"></label>
+      <label>Postal Code<input name="postal_code" maxlength="200" required autocomplete="postal-code"></label>
+      <label>Phone Number<input name="phone" maxlength="200" required type="tel" autocomplete="tel"></label>
+      <fieldset class="full"><legend>Select Shipping Method</legend>
+        <label class="chip"><input type="radio" name="ship" value="same" data-cost="40"><span>SAME DAY</span></label>
+        <label class="chip"><input type="radio" name="ship" value="next" data-cost="20"><span>NEXT DAY</span></label>
+        <label class="chip"><input type="radio" name="ship" value="regular" data-cost="0" checked><span>REGULAR</span></label>
+      </fieldset>
+      <fieldset class="full"><legend>Select Payment Method</legend>
+        <label class="chip"><input type="radio" name="payment" value="cash" checked><span>CASH ON DELIVERY</span></label>
+        <label class="chip"><input type="radio" name="payment" value="card"><span>CARD ON DELIVERY</span></label>
+      </fieldset>
+    </form>
+    <aside>
+      <ul id="items"></ul>
+      <dl>
+        <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+        <div><dt>Shipping</dt><dd id="shipping"></dd></div>
+        <div><dt>Tax</dt><dd>$0</dd></div>
+        <div class="total"><dt>Total</dt><dd id="total"></dd></div>
+      </dl>
+      <button class="place" form="orderForm" id="place">Place order</button>
+      <p id="msg" role="status">You pay when your order is delivered.</p>
+    </aside>
+    {% for p in products %}<template id="art-{{ p.slug }}" data-name="{{ p.name }}" data-price="{{ p.price }}" data-colors='{{ p.colors|tojson }}'>{% include "_art.html" %}</template>{% endfor %}
+  </main>
+{% endblock %}

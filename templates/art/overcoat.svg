@@ -1,0 +1,9 @@
+<svg class="art" viewBox="0 0 300 420" role="img" aria-label="Overcoat" preserveAspectRatio="xMidYMid meet">
+<ellipse cx="150" cy="392" rx="92" ry="9" fill="#000" opacity=".18"/>
+
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M120 48 Q150 62 180 48 L222 66 Q240 76 244 108 L262 292 L232 297 L212 156 L224 380 L76 380 L88 156 L68 297 L38 292 L56 108 Q60 76 78 66 Z"/>
+<path d="M120 48 L150 178 L180 48 Q150 62 120 48Z" fill="#000" opacity=".5"/>
+<path style="fill:var(--c)" stroke="#fff" stroke-opacity=".14" stroke-width="1.5" stroke-linejoin="round" d="M120 48 L98 84 L114 98 L102 108 L150 192 L134 106 Z M180 48 L202 84 L186 98 L198 108 L150 192 L166 106 Z"/>
+<path stroke="#000" stroke-opacity=".38" stroke-width="2" fill="none" d="M150 190 V380 M96 258 H128 V268 H96 Z M172 258 H204 V268 H172 Z M88 156 L92 96 M212 156 L208 96"/>
+<circle cx="160" cy="208" r="5" fill="#000" opacity=".5"/><circle cx="159" cy="207" r="2.0" fill="#fff" opacity=".18"/><circle cx="160" cy="244" r="5" fill="#000" opacity=".5"/><circle cx="159" cy="243" r="2.0" fill="#fff" opacity=".18"/><circle cx="160" cy="280" r="5" fill="#000" opacity=".5"/><circle cx="159" cy="279" r="2.0" fill="#fff" opacity=".18"/>
+</svg>

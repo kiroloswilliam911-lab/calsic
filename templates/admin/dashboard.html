@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>الرئيسية</h1>
+<div class="stats">
+  <div><span>طلبات جديدة</span><b>{{ stats.new }}</b></div>
+  <div><span>كل الطلبات</span><b>{{ stats.orders }}</b></div>
+  <div><span>قيمة الطلبات (من غير الملغي)</span><b dir="ltr">${{ "{:,}".format(stats.sales) }}</b></div>
+  <div><span>المنتجات</span><b>{{ stats.products }}</b></div>
+</div>
+<section class="panel"><h2>آخر الطلبات</h2>{% include "admin/_orders.html" %}</section>
+{% endblock %}

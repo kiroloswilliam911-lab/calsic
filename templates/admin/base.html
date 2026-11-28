@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CALSIC | لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+  {% if session.get('admin') %}
+  <aside class="side">
+    <strong>CALSIC</strong>
+    <nav>
+      <a href="{{ url_for('admin.dashboard') }}" {% if request.endpoint == 'admin.dashboard' %}class="on"{% endif %}>الرئيسية</a>
+      <a href="{{ url_for('admin.products') }}" {% if 'product' in request.endpoint %}class="on"{% endif %}>المنتجات</a>
+      <a href="{{ url_for('admin.orders') }}" {% if 'order' in request.endpoint %}class="on"{% endif %}>الطلبات</a>
+      <a href="{{ url_for('home') }}" target="_blank">فتح الموقع</a>
+    </nav>
+    <form method="post" action="{{ url_for('admin.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="ghost">خروج</button></form>
+  </aside>
+  {% endif %}
+  <main>
+    {% for kind, text in get_flashed_messages(with_categories=true) %}<p class="flash {{ kind }}" role="status">{{ text }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
