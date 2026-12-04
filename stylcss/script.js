@@ -6,6 +6,23 @@ function showTime() {
 showTime();
 setInterval(showTime, 1000);
 
+const bottomNavLinks = document.querySelectorAll('.bottom-nav-link');
+let bottomNavLabelTimer;
+function showBottomNavLabel(link) {
+  window.clearTimeout(bottomNavLabelTimer);
+  bottomNavLinks.forEach(item => item.classList.remove('is-active'));
+  link.classList.add('is-active');
+  bottomNavLabelTimer = window.setTimeout(() => link.classList.remove('is-active'), 1500);
+}
+const currentBottomNavLink = document.querySelector('.bottom-nav-link[aria-current="page"]');
+if (currentBottomNavLink) showBottomNavLabel(currentBottomNavLink);
+
+bottomNavLinks.forEach(link => link.addEventListener('click', () => {
+  bottomNavLinks.forEach(item => item.removeAttribute('aria-current'));
+  link.setAttribute('aria-current', 'location');
+  showBottomNavLabel(link);
+}));
+
 // السلة (محفوظة في المتصفح)
 const KEY = 'calsic-cart';
 function readCart() {
